@@ -1,0 +1,80 @@
+<nav class="page-nav" aria-label="Page navigation" hidden>
+  <a class="page-nav__prev is-hidden" href="#" rel="prev">
+    <span class="dir">← Previous / 上一页</span>
+    <span class="title"></span>
+  </a>
+  <a class="page-nav__next is-hidden" href="#" rel="next">
+    <span class="dir">Next / 下一页 →</span>
+    <span class="title"></span>
+  </a>
+</nav>
+
+<script>
+  (function () {
+    function init() {
+      var nav = document.querySelector('.page-nav');
+      if (!nav) return;
+
+      var links = Array.prototype.slice.call(
+        document.querySelectorAll('.side-bar .nav-list-link')
+      );
+      if (!links.length) {
+        links = Array.prototype.slice.call(document.querySelectorAll('.nav-list-link'));
+      }
+      if (!links.length) return;
+
+      function normalize(pathname) {
+        var p = pathname.replace(/\/+$/, '/');
+        if (/\/$/.test(p)) p += 'index.html';
+        return p;
+      }
+
+      var here = normalize(window.location.pathname);
+      var current = -1;
+
+      for (var i = 0; i < links.length; i++) {
+        var href = links[i].getAttribute('href');
+        if (!href) continue;
+        var url;
+        try {
+          url = new URL(href, window.location.origin);
+        } catch (e) {
+          continue;
+        }
+        if (normalize(url.pathname) === here) {
+          current = i;
+          break;
+        }
+      }
+
+      if (current < 0) return;
+
+      function fill(el, link) {
+        if (!el || !link) return;
+        el.setAttribute('href', link.getAttribute('href'));
+        var titleEl = el.querySelector('.title');
+        if (titleEl) {
+          titleEl.textContent = (link.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+        el.classList.remove('is-hidden');
+      }
+
+      var prev = nav.querySelector('.page-nav__prev');
+      var next = nav.querySelector('.page-nav__next');
+      fill(prev, links[current - 1]);
+      fill(next, links[current + 1]);
+
+      var prevVisible = prev && !prev.classList.contains('is-hidden');
+      var nextVisible = next && !next.classList.contains('is-hidden');
+      if (prevVisible || nextVisible) {
+        nav.hidden = false;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
