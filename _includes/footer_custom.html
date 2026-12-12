@@ -33,6 +33,10 @@
       var current = -1;
 
       for (var i = 0; i < links.length; i++) {
+        if (links[i].classList.contains('active')) {
+          current = i;
+          break;
+        }
         var href = links[i].getAttribute('href');
         if (!href) continue;
         var url;
