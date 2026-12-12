@@ -1,4 +1,20 @@
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
 title: AIVC 面试机经
 description: AI Virtual Cell interview questions, recalled experiences, and study notes.
-theme: jekyll-theme-cayman
-show_downloads: false
+url: https://fastcomments-ai.github.io
+baseurl: /interview_AIVC
+
+color_scheme: light
+search_enabled: true
+nav_sort: case_insensitive
+heading_anchors: true
+
+aux_links:
+  "GitHub Repo":
+    - "https://github.com/fastComments-ai/interview_AIVC"
+aux_links_new_tab: true
+
+footer_content: "AIVC 面试机经 · shared for study purposes only."
