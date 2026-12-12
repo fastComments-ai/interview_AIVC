@@ -96,6 +96,30 @@ How you think, critique, and communicate — often the deciding factor in senior
 
 ---
 
+### Q13. Write a research proposal. / 撰写研究计划书。
+
+**Answer (EN):** State the question, why it matters, prior work, hypotheses, methods, data, evaluation, risks, and timeline. Include falsification criteria and a minimal viable experiment. Reviewers want clarity and feasibility, not buzzwords.
+
+**答案（中文）：** 说明问题、意义、已有工作、假设、方法、数据、评估、风险与时间线。包含证伪标准与最小可行实验。评审看重清晰与可行，而非术语堆砌。
+
+### Q14. Prioritize multiple projects. / 多项目优先级。
+
+**Answer (EN):** Rank by expected impact × probability of success / cost, check dependencies, and allocate a portfolio (one high-risk, one steady). Communicate trade-offs and revisit as evidence arrives.
+
+**答案（中文）：** 按期望影响 × 成功概率 / 成本排序，检查依赖，并做组合配置（一个高风险、一个稳健）。沟通权衡并随证据调整。
+
+### Q15. Conflicting results across papers. / 论文间结果冲突。
+
+**Answer (EN):** Compare datasets, splits, baselines, and preprocessing; conflicts often come from leakage, batch effects, or different evaluation protocols. Try to reproduce both on a neutral benchmark before concluding.
+
+**答案（中文）：** 比较数据集、划分、基线与预处理；冲突常源于泄漏、批次效应或评估协议不同。先在中立基准上复现两者，再下结论。
+
+### Q16. Ethics of biological data use. / 生物数据使用的伦理。
+
+**Answer (EN):** Respect consent and privacy, avoid stigmatizing groups, report limitations, and consider dual-use risks. An ethical reviewer should be part of the loop, not an afterthought.
+
+**答案（中文）：** 尊重知情同意与隐私，避免对群体污名化，报告局限，并考虑两用风险。伦理审查应贯穿流程，而非事后补丁。
+
 ## Quick recall / 速记卡
 
 | 场景 | 框架 |

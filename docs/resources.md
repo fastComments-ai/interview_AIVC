@@ -168,4 +168,27 @@ Curated papers, datasets, benchmarks, and tools for AIVC preparation. All entrie
 5. **Benchmark / critique papers** — 认识评估陷阱
 6. 动手复现一个小任务（注释或整合），再读进阶方法
 
+## 13. Courses & tutorials / 课程与教程
+
+| 资源 | 链接 | 说明 |
+| --- | --- | --- |
+| **Single-cell Best Practices** | [sc-best-practices.org](https://www.sc-best-practices.org) | 单细胞分析权威教程 |
+| **scverse Learn** | [scverse.org/learn](https://scverse.org/learn) | scverse 官方教程与课程 |
+| **Scanpy tutorials** | [Docs](https://scanpy.readthedocs.io/en/stable/tutorials/index.html) | 从 QC 到整合的实操 |
+| **Seurat tutorials** | [satijalab.org](https://satijalab.org/seurat/articles/get_started.html) | R 生态入门 |
+| **Dive into Deep Learning** | [d2l.ai](https://d2l.ai) | 深度学习基础（含代码） |
+| **MIT 6.S191** | [introtodeeplearning.com](https://introtodeeplearning.com) | 深度学习入门课 |
+| **fast.ai** | [fast.ai](https://www.fast.ai) | 实用深度学习 |
+| **Open Problems notebooks** | [openproblems.bio](https://openproblems.bio) | 基准任务的参考实现 |
+
+## 14. More perturbation datasets / 更多扰动数据集
+
+| 数据集 | 链接 | 说明 |
+| --- | --- | --- |
+| **Replogle 2022** | [Nature](https://www.nature.com/articles/s41586-022-05250-7) | 全基因组 Perturb-seq |
+| **Norman 2019** | [Science](https://www.science.org/doi/10.1126/science.aax4438) | 组合扰动 |
+| **Adamson 2016** | [Cell](https://www.cell.com/cell/fulltext/S0092-8674(16)31326-3) | 扰动响应图谱 |
+| **Datlinger 2017** | [Nature Methods](https://www.nature.com/articles/nmeth.4154) | CRISPR 池化筛选 |
+| **scPerturb** | [scperturb.org](https://scperturb.org) | 统一处理与评估 |
+
 > ⚠️ 链接与结论会变化；引用前务必核对原始来源。发现失效链接请提交 PR。

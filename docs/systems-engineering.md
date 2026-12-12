@@ -84,6 +84,36 @@ ML systems and data-engineering questions for teams training and serving AIVC mo
 
 ---
 
+### Q11. Choosing a vector database / ANN index. / 选择向量库或 ANN 索引。
+
+**Answer (EN):** Trade recall vs latency vs memory: HNSW is fast/high-recall but memory-heavy; IVF-PQ compresses at some recall cost; exact search only for small sets. Consider updates, filtering by metadata, and GPU support. Benchmark on your data.
+
+**答案（中文）：** 权衡召回、延迟与内存：HNSW 快且召回高但占内存；IVF-PQ 压缩但损失召回；小规模可用精确检索。考虑更新、元数据过滤与 GPU 支持。在你的数据上基准测试。
+
+### Q12. Cost optimization for training/serving. / 训练与服务的成本优化。
+
+**Answer (EN):** Spot/preemptible instances with checkpointing, mixed precision, gradient accumulation, distillation, quantization, and caching. Profile first — data loading and idle GPUs often dominate cost. Track cost per experiment.
+
+**答案（中文）：** 抢占式实例加检查点、混合精度、梯度累积、蒸馏、量化与缓存。先做性能剖析——数据加载与空闲 GPU 常主导成本。按实验追踪成本。
+
+### Q13. Experiment tracking and model registry. / 实验追踪与模型注册。
+
+**Answer (EN):** Log params, metrics, artifacts, and data versions (MLflow/W&B); register models with lineage and approval gates. A registry makes rollback and audit possible, which matters in regulated biology.
+
+**答案（中文）：** 记录参数、指标、产物与数据版本（MLflow/W&B）；模型注册含血缘与审批门。注册表支持回滚与审计，在受监管的生物领域很重要。
+
+### Q14. CI/CD for models. / 模型的 CI/CD。
+
+**Answer (EN):** Unit-test preprocessing, validate schemas, run smoke training, evaluate on a fixed golden set, and gate deployment on metric thresholds. Canary/shadow before full rollout; automate rollback.
+
+**答案（中文）：** 对预处理做单元测试、校验模式、跑冒烟训练、在固定黄金集评估，并按指标阈值门控部署。全量前做金丝雀/影子；自动化回滚。
+
+### Q15. Data governance for biomedical data. / 生物医学数据治理。
+
+**Answer (EN):** Enforce access control, consent tracking, de-identification, retention policies, and audit logs. Separate raw from derived data and document transformations. Governance failures are both legal and scientific risks.
+
+**答案（中文）：** 实施访问控制、同意追踪、去标识化、保留策略与审计日志。分离原始与衍生数据并记录变换。治理失败既是法律风险也是科学风险。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |

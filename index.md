@@ -31,8 +31,9 @@ It sits at the intersection of:
 
 ## How to use this site / 使用指南
 
-- **Question Bank / 题库** — **84 questions** across 7 topics, each with a full answer in **English + 中文** and a quick-recall card.
-- **Resources / 资源** — 40+ papers, datasets, benchmarks, and tools with links.
+- **Question Bank / 题库** — **120 questions** across 7 topics, each with a full answer in **English + 中文** and a quick-recall card.
+- **Mock Interviews / 模拟面试** — timed sets (20/45/60/90 min) with a self-grading rubric.
+- **Resources / 资源** — 80+ papers, datasets, benchmarks, and tools with links.
 - **Experiences / 机经** — anonymized, recalled interview loops.
 - **Contributing / 贡献** — how to add or correct content.
 

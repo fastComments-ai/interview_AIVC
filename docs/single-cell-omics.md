@@ -110,6 +110,42 @@ Questions on the data generating process and standard pipelines — the foundati
 
 ---
 
+### Q15. Cell-cycle effects — why regress them out? / 为何要回归掉细胞周期效应。
+
+**Answer (EN):** Cycling cells have distinct expression programs that can dominate clustering and obscure cell-type signal. Score cell cycle (e.g., Seurat/scanpy), then regress or stratify. Over-regression can remove real biology, so decide based on the question.
+
+**答案（中文）：** 增殖期细胞有独特表达程序，可能主导聚类并掩盖细胞类型信号。先用 Seurat/scanpy 给细胞周期打分，再回归或分层。过度回归会抹掉真实生物学，应按问题决定。
+
+### Q16. Ambient RNA contamination and correction. / 环境 RNA 污染与校正。
+
+**Answer (EN):** Free-floating mRNA from lysed cells gets captured, creating false expression (e.g., hemoglobin in immune cells). Tools like SoupX or CellBender estimate and remove the ambient profile. Correction matters for rare cell types and low-quality samples; validate that markers are not over-removed.
+
+**答案（中文）：** 裂解细胞释放的游离 mRNA 被捕获，造成假表达（如免疫细胞中的血红蛋白）。SoupX、CellBender 等工具估计并去除环境谱。对稀有细胞类型与低质量样本尤其重要；需验证标记基因未被过度去除。
+
+### Q17. Normalize CITE-seq ADT (protein) counts. / CITE-seq 蛋白计数如何归一化。
+
+**Answer (EN):** ADT counts are sparse and skewed; common approaches are CLR (centered log-ratio), DSB, or per-cell normalization. Unlike RNA, protein background is high, so background subtraction by isotype controls matters. Joint RNA–protein models (totalVI) handle both.
+
+**答案（中文）：** ADT 计数稀疏且偏斜；常用 CLR（中心对数比）、DSB 或按细胞归一化。蛋白背景高，需用同型对照做背景扣除。联合 RNA–蛋白模型（totalVI）可同时处理。
+
+### Q18. Assumptions behind trajectory inference. / 轨迹推断的假设。
+
+**Answer (EN):** Trajectory methods assume a continuous process, sufficient sampling along it, and that expression reflects progression. They are sensitive to root choice, noise, and branching. Validate with RNA velocity, lineage tracing, or sorted time points; a trajectory is a hypothesis, not proof.
+
+**答案（中文）：** 轨迹方法假设过程连续、沿轨迹采样充分、表达反映进展。它们对根节点、噪声与分支敏感。用 RNA 速率、谱系追踪或分选时间点验证；轨迹是假设而非证明。
+
+### Q19. Differential abundance vs differential expression. / 差异丰度与差异表达。
+
+**Answer (EN):** Differential expression compares gene levels within cells of a type; differential abundance compares cell-type proportions across conditions. Composition changes can create apparent DE, so use composition-aware methods (e.g., Milo, propeller) and pseudobulk where appropriate.
+
+**答案（中文）：** 差异表达比较同一类型细胞内的基因水平；差异丰度比较不同条件下的细胞类型比例。组成变化会造成表面上的差异表达，应用组成感知方法（Milo、propeller）并酌情使用 pseudobulk。
+
+### Q20. Scaling to millions of cells. / 扩展到百万级细胞。
+
+**Answer (EN):** Use backed/out-of-core AnnData (H5AD/Zarr), sparse matrices, approximate neighbors, GPU-accelerated methods, and chunked processing. Avoid densifying; for integration and clustering, subsample or use scalable algorithms. Memory, not just compute, is the limit.
+
+**答案（中文）：** 使用外存/backed AnnData（H5AD/Zarr）、稀疏矩阵、近似邻居、GPU 加速与分块处理。避免稠密化；整合与聚类可子采样或用可扩展算法。限制往往在内存而非算力。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |

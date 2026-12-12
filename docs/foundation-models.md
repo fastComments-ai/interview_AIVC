@@ -96,6 +96,36 @@ Questions on large pretrained models (scGPT, Geneformer, scFoundation, and succe
 
 ---
 
+### Q13. Zero-shot vs fine-tuning. / 零样本与微调。
+
+**Answer (EN):** Zero-shot uses embeddings/prompts without task labels; fine-tuning adapts weights (full or LoRA) and usually wins when labels exist but risks overfitting small data. Prefer linear probes for evaluation fairness, and LoRA for cheap adaptation.
+
+**答案（中文）：** 零样本用嵌入/提示、不需任务标签；微调（全量或 LoRA）在有标签时通常更好，但小数据易过拟合。评估公平性优先用线性探针；低成本适配用 LoRA。
+
+### Q14. Data contamination and memorization. / 数据污染与记忆。
+
+**Answer (EN):** Foundation models may memorize training cells/genes, inflating benchmark scores. Detect via nearest-neighbor leakage, canary examples, and held-out datasets collected after training. Report contamination checks; prefer temporally/externally held-out data.
+
+**答案（中文）：** 基础模型可能记住训练细胞/基因，虚高基准分数。用最近邻泄漏、金丝雀样本与训练后收集的留出数据检测。报告污染检查；优先时间/外部留出数据。
+
+### Q15. Evaluate gene embeddings. / 评估基因嵌入。
+
+**Answer (EN):** Test on gene-gene relationship tasks (co-expression, pathway membership), perturbation prediction, and cross-species orthologs. Compare to expression-based baselines. Good cell embeddings don't guarantee good gene embeddings.
+
+**答案（中文）：** 在基因–基因关系任务（共表达、通路归属）、扰动预测与跨物种同源基因上测试。与基于表达的基线比较。好的细胞嵌入不代表好的基因嵌入。
+
+### Q16. Compute-efficient adaptation (LoRA, adapters). / 计算高效的适配（LoRA、adapter）。
+
+**Answer (EN):** LoRA learns low-rank weight updates; adapters insert small trainable modules; both cut memory and enable many task variants from one base model. Evaluate whether they match full fine-tuning on your task.
+
+**答案（中文）：** LoRA 学习低秩权重更新；adapter 插入小型可训练模块；两者都降低显存并支持一个基座多任务变体。评估其在你任务上是否接近全量微调。
+
+### Q17. Privacy, consent, and ethics. / 隐私、知情同意与伦理。
+
+**Answer (EN):** Human-derived omics data needs consent, de-identification, and access controls; models can leak training data. Follow governance (IRB, GDPR/HIPAA), document data provenance, and test membership inference. Ethics is not optional in biomedical foundation models.
+
+**答案（中文）：** 人类来源组学数据需知情同意、去标识化与访问控制；模型可能泄漏训练数据。遵循治理（IRB、GDPR/HIPAA），记录数据来源，并做成员推断测试。生物医学基础模型中伦理不可省略。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |

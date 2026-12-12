@@ -15,15 +15,15 @@ Categorized interview questions for AIVC roles. Every question has a **full answ
 
 | Topic | 主题 | Questions | Focus |
 | --- | --- | --- | --- |
-| [ML Fundamentals](ml-fundamentals.html) | 机器学习基础 | 14 | attention, diffusion, SSL, evaluation |
-| [Single-cell & Omics](single-cell-omics.html) | 单细胞与组学 | 14 | scRNA-seq, normalization, batch effects |
-| [Perturbation Modeling](perturbation-modeling.html) | 扰动建模 | 12 | Perturb-seq, causal inference, counterfactuals |
-| [Multimodal & Spatial](multimodal-spatial.html) | 多模态与空间 | 10 | imaging + omics, spatial transcriptomics |
-| [Foundation Models for Biology](foundation-models.html) | 生物基础模型 | 12 | pretraining, tokenization, scaling |
-| [Systems & Engineering](systems-engineering.html) | 系统与工程 | 10 | pipelines, distributed training, serving |
-| [Research & Behavioral](research-behavioral.html) | 研究与行为面试 | 12 | paper critique, design, communication |
+| [ML Fundamentals](ml-fundamentals.html) | 机器学习基础 | 20 | attention, diffusion, SSL, evaluation |
+| [Single-cell & Omics](single-cell-omics.html) | 单细胞与组学 | 20 | scRNA-seq, normalization, batch effects |
+| [Perturbation Modeling](perturbation-modeling.html) | 扰动建模 | 17 | Perturb-seq, causal inference, counterfactuals |
+| [Multimodal & Spatial](multimodal-spatial.html) | 多模态与空间 | 15 | imaging + omics, spatial transcriptomics |
+| [Foundation Models for Biology](foundation-models.html) | 生物基础模型 | 17 | pretraining, tokenization, scaling |
+| [Systems & Engineering](systems-engineering.html) | 系统与工程 | 15 | pipelines, distributed training, serving |
+| [Research & Behavioral](research-behavioral.html) | 研究与行为面试 | 16 | paper critique, design, communication |
 
-**Total: 84 questions** · 共 84 题，中英双语答案。
+**Total: 120 questions** · 共 120 题，中英双语答案。
 
 ## Difficulty levels / 难度
 

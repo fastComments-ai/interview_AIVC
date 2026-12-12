@@ -98,6 +98,36 @@ The core predictive task of many AIVC systems: given a perturbation, predict the
 
 ---
 
+### Q13. Model dose–response. / 建模剂量–响应。
+
+**Answer (EN):** Responses are often nonlinear in dose (saturation, toxicity); use parametric curves (Hill/logistic), monotonic constraints, or learned dose embeddings. Evaluate at multiple doses and extrapolate cautiously. Dose is a causal variable, so confounding with time/batch must be controlled.
+
+**答案（中文）：** 响应常随剂量非线性（饱和、毒性）；可用参数曲线（Hill/逻辑）、单调约束或学习的剂量嵌入。在多个剂量评估并谨慎外推。剂量是因果变量，需控制与时间/批次的混杂。
+
+### Q14. Time-course perturbation modeling. / 时间序列扰动建模。
+
+**Answer (EN):** Model dynamics with ODEs, state-space models, or temporal transformers; account for asynchronous sampling and alignment. Predicting early→late transitions tests mechanism. Data are sparse; strong smoothing/dynamics priors help but can hide biology.
+
+**答案（中文）：** 用 ODE、状态空间模型或时间 Transformer 建模动态；处理异步采样与对齐。预测早期→晚期转变可检验机制。数据稀疏；强平滑/动力学先验有帮助但可能掩盖生物学。
+
+### Q15. Cross-species generalization. / 跨物种泛化。
+
+**Answer (EN):** Align genes via orthologs, use shared embeddings, and evaluate on held-out species. Biological differences (cell types, pathways) can dominate, so report species-specific failure modes. Transfer is plausible for core programs, weak for species-specific ones.
+
+**答案（中文）：** 用同源基因对齐、共享嵌入，并在留出物种上评估。生物学差异（细胞类型、通路）可能占主导，应报告物种特有的失效模式。核心程序迁移可行，物种特异程序较弱。
+
+### Q16. Off-target effects and controls in CRISPR screens. / CRISPR 筛选中的脱靶与对照。
+
+**Answer (EN):** Use non-targeting guides and safe-harbor controls, multiple guides per gene, and evaluate guide-level concordance. Off-targets inflate false positives; computational off-target scoring and validation (e.g., rescue) are needed.
+
+**答案（中文）：** 使用非靶向 guide 与安全港对照、每基因多个 guide，并评估 guide 间一致性。脱靶会增加假阳性；需计算脱靶打分并做验证（如回补）。
+
+### ★ Q17. Benchmark leakage specific to perturbation. / 扰动基准中的泄漏。
+
+**Answer (EN):** The same perturbation, gene, or cell line appearing in train/test leaks. Also leakage via shared controls or preprocessing fit on all data. Use perturbation- and gene-disjoint splits, fit preprocessing on train only, and report split construction.
+
+**答案（中文）：** 同一扰动、基因或细胞系同时出现在训练/测试即泄漏。共享对照或在全量数据上拟合预处理也会泄漏。使用扰动与基因不相交的划分，预处理只在训练集拟合，并报告划分方式。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |

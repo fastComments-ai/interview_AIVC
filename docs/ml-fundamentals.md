@@ -110,6 +110,42 @@ Core machine-learning questions that recur across AIVC and AI-for-Science interv
 
 ---
 
+### Q15. Transformers vs CNNs for omics data. / Transformer 与 CNN 在组学中的取舍。
+
+**Answer (EN):** Transformers model long-range interactions via attention and scale with data but are compute-hungry and need tokenization. CNNs encode local motifs and are efficient for sequence/imaging but have limited receptive field. For gene expression, attention can capture co-expression across genes; for imaging, CNNs or vision transformers are standard. Often a hybrid or a simple linear model wins on small data.
+
+**答案（中文）：** Transformer 用注意力建模长程交互、随数据扩展但计算昂贵且需分词；CNN 编码局部模式、对序列/成像高效但感受野有限。基因表达中注意力可捕捉跨基因共表达；成像中常用 CNN 或视觉 Transformer。小数据上混合模型或简单线性模型常更优。
+
+### ★ Q16. Explain the InfoNCE / contrastive objective. / 解释 InfoNCE 对比目标。
+
+**Answer (EN):** InfoNCE treats contrastive learning as classification: for an anchor, the positive pair should have high similarity relative to many negatives, optimized with a softmax cross-entropy over similarity scores (temperature-scaled). It maximizes a lower bound on mutual information. Quality of negatives and augmentation defines what invariances are learned.
+
+**答案（中文）：** InfoNCE 把对比学习视为分类：对锚点，正样本相对众多负样本应有更高相似度，用温度缩放的相似度做 softmax 交叉熵优化。它最大化互信息的下界。负样本与增强方式决定了学到的不变性。
+
+### Q17. Handling missing data in omics. / 组学中的缺失值处理。
+
+**Answer (EN):** Distinguish missing-at-random from informative missingness (e.g., dropout, assay limits). Options: drop features/cells, model-based imputation (kNN, MICE, autoencoders), or mask-aware losses. Imputation can bias downstream tests; prefer methods that propagate uncertainty and validate on held-out data.
+
+**答案（中文）：** 区分随机缺失与有信息缺失（如 dropout、检测下限）。可选：删除特征/细胞、基于模型的插补（kNN、MICE、自编码器），或掩码感知损失。插补会使下游检验有偏；优先能传播不确定性的方法，并在留出数据上验证。
+
+### Q18. Multi-task learning trade-offs. / 多任务学习的权衡。
+
+**Answer (EN):** Sharing representations improves data efficiency and regularization when tasks are related, but unrelated or imbalanced tasks cause negative transfer. Use task weighting, gradient surgery, or separate heads; validate each task and watch for one task dominating.
+
+**答案（中文）：** 任务相关时共享表征可提升数据效率与正则；任务无关或不平衡会导致负迁移。可用任务加权、梯度手术或独立头；逐任务验证并防止某一任务主导。
+
+### Q19. Batch norm vs layer norm. / BatchNorm 与 LayerNorm。
+
+**Answer (EN):** BatchNorm normalizes across the batch per feature, helping optimization but depending on batch statistics and struggling with small/variable batches. LayerNorm normalizes per sample across features, suited to sequences and transformers, and works with any batch size. For single-cell batch sizes and distribution shift, LayerNorm is often safer.
+
+**答案（中文）：** BatchNorm 按特征在批次维归一化，利于优化但依赖批次统计，小/变动批次下不稳。LayerNorm 按样本在特征维归一化，适合序列与 Transformer，任意批次可用。单细胞批次与分布偏移下，LayerNorm 通常更稳。
+
+### Q20. Active learning and data selection. / 主动学习与数据选择。
+
+**Answer (EN):** Select the most informative samples (uncertainty, diversity, or expected error reduction) to label, reducing cost. In biology, labeling is expensive and batches are structured, so combine uncertainty with diversity and batch-aware sampling; validate that selection doesn't amplify bias.
+
+**答案（中文）：** 选择信息量最大的样本（不确定性、多样性或期望误差下降）进行标注以降低成本。生物中标注昂贵且批次有结构，应结合不确定性与多样性并做批次感知采样；验证选择不会放大偏差。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |

@@ -84,6 +84,36 @@ A virtual cell must fuse many data types; these questions test multimodal and sp
 
 ---
 
+### Q11. Integrate CITE-seq RNA and ADT. / 整合 CITE-seq 的 RNA 与 ADT。
+
+**Answer (EN):** Normalize each modality separately (log-normalize RNA, CLR/DSB for ADT), then joint-embed (totalVI, WNN, MOFA+) or use late fusion. Protein is less sparse but noisier; over-weighting one modality can dominate clusters. Validate with known markers.
+
+**答案（中文）：** 分别归一化（RNA 用 log 归一化，ADT 用 CLR/DSB），再做联合嵌入（totalVI、WNN、MOFA+）或晚融合。蛋白稀疏性低但噪声大；过度加权某一模态会主导聚类。用已知标记验证。
+
+### Q12. Spatial domain detection. / 空间域识别。
+
+**Answer (EN):** Identify contiguous regions with distinct expression using graph-based clustering (SpaGCN, GraphST, BayesSpace) or hidden Markov models. Smoothness priors help; validate domains against histology and marker genes. Over-smoothing merges real boundaries.
+
+**答案（中文）：** 用图聚类（SpaGCN、GraphST、BayesSpace）或隐马尔可夫模型识别表达不同的连续区域。平滑先验有帮助；用组织学与标记基因验证。过度平滑会合并真实边界。
+
+### Q13. Image feature extraction for multimodal models. / 多模态中的图像特征提取。
+
+**Answer (EN):** Use pretrained vision models (ResNet, ViT, pathology-specific encoders) or handcrafted morphology features; align image patches to cells/spots via registration. Batch effects in imaging (staining, scanner) are as important as in omics.
+
+**答案（中文）：** 用预训练视觉模型（ResNet、ViT、病理专用编码器）或手工形态特征；通过配准把图像 patch 对齐到细胞/spot。成像批次效应（染色、扫描仪）与组学同样重要。
+
+### Q14. Evaluate cross-modal alignment. / 评估跨模态对齐。
+
+**Answer (EN):** Use cross-modal retrieval (same-cell nearest neighbor), label transfer accuracy, and biological conservation. No ground truth for unpaired data, so combine multiple metrics and sanity checks (known marker correspondence).
+
+**答案（中文）：** 用跨模态检索（同细胞最近邻）、标签迁移准确率与生物保守性。非配对数据无真值，应结合多指标与合理性检查（已知标记对应）。
+
+### Q15. Deconvolution vs cell mapping. / 反卷积与细胞映射的区别。
+
+**Answer (EN):** Deconvolution estimates proportions of cell types per spot (composition). Mapping assigns individual reference cells to spatial locations (imputation). Deconvolution is more robust for mixed spots; mapping gives higher resolution but is sensitive to reference and assumptions.
+
+**答案（中文）：** 反卷积估计每个 spot 的细胞类型比例（组成）。映射把单个参考细胞分配到空间位置（插补）。混合 spot 上反卷积更稳健；映射分辨率更高但依赖参考与假设。
+
 ## Quick recall / 速记卡
 
 | 概念 | 一句话 |
