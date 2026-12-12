@@ -24,9 +24,9 @@
       if (!links.length) return;
 
       function normalize(pathname) {
-        var p = pathname.replace(/\/+$/, '/');
-        if (/\/$/.test(p)) p += 'index.html';
-        return p;
+        var p = pathname.replace(/\/index\.html$/, '').replace(/\.html$/, '');
+        p = p.replace(/\/+$/, '');
+        return p || '/';
       }
 
       var here = normalize(window.location.pathname);
