@@ -32,6 +32,8 @@ It sits at the intersection of:
 ## How to use this site / 使用指南
 
 - **Question Bank / 题库** — **120 questions** across 7 topics, each with a full answer in **English + 中文** and a quick-recall card.
+- **Model Deep Dives / 模型精读** — paper-level notes on scGPT, Geneformer, and GEARS.
+- **Flashcards / 自测闪卡** — 40+ collapsible cards for active recall.
 - **Mock Interviews / 模拟面试** — timed sets (20/45/60/90 min) with a self-grading rubric.
 - **Resources / 资源** — 80+ papers, datasets, benchmarks, and tools with links.
 - **Experiences / 机经** — anonymized, recalled interview loops.
