@@ -5,42 +5,91 @@ parent: Question Bank
 nav_order: 4
 ---
 
-# Multimodal & Spatial
+# Multimodal & Spatial / 多模态与空间
 
 A virtual cell must fuse many data types; these questions test multimodal and spatial reasoning.
+{: .fs-5 .fw-300 }
 
-## Warm-up
+---
 
-### Q1. Name the major single-cell modalities.
-**Hints:** transcriptomics (RNA), proteomics (CITE-seq/ADT), epigenomics (ATAC), imaging, spatial, multiome (RNA+ATAC), perturbation screens.
+## Warm-up / 热身
 
-### Q2. What is spatial transcriptomics? Give examples.
-**Hints:** Visium (spots), MERFISH/seqFISH/Xenium (single-cell resolution), imaging-based vs sequencing-based, resolution vs panel size trade-offs.
+### ★ Q1. Name the major single-cell modalities. / 列举主要单细胞模态。
 
-### Q3. What does "multimodal alignment" mean?
-**Hints:** shared latent space, paired vs unpaired integration, cross-modal retrieval, matching cells across assays.
+**Answer (EN):** Transcriptomics (scRNA-seq), proteomics (CITE-seq/ADT), epigenomics (scATAC-seq), multiome (RNA+ATAC), spatial transcriptomics, imaging, and perturbation screens. Each has different resolution, noise, and sparsity, which matters for fusion.
 
-## Core
+**答案（中文）：** 转录组（scRNA-seq）、蛋白组（CITE-seq/ADT）、表观组（scATAC-seq）、多组学（RNA+ATAC）、空间转录组、成像以及扰动筛选。各模态的分辨率、噪声与稀疏性不同，融合时需考虑。
 
-### Q4. How would you fuse imaging and transcriptomics?
-**Hints:** joint embedding, contrastive alignment, feature concatenation vs late fusion, cell segmentation/matching, missing-modality robustness.
+### Q2. What is spatial transcriptomics? Give examples. / 什么是空间转录组？举例。
 
-### Q5. How do you deconvolve spatial spots?
-**Hints:** reference-based regression (cell2location, RCTD), cell-type proportions per spot, reference quality, spatial smoothness priors.
+**Answer (EN):** It measures gene expression while retaining spatial position. Sequencing-based methods (Visium) use spots with multiple cells; imaging-based methods (MERFISH, seqFISH, Xenium) reach single-cell or subcellular resolution but cover fewer genes. Trade-off: resolution vs panel size vs throughput.
 
-### Q6. What graph structure would you build for spatial data?
-**Hints:** spatial kNN graph, expression-similarity graph, multi-scale neighborhoods, GNN message passing, oversmoothing.
+**答案（中文）：** 它在保留空间位置的同时测量基因表达。测序类（Visium）spot 含多细胞；成像类（MERFISH、seqFISH、Xenium）可达单细胞或亚细胞分辨率，但覆盖基因较少。权衡：分辨率 vs 基因面板大小 vs 通量。
 
-### Q7. How do you handle missing modalities at inference time?
-**Hints:** modality dropout during training, cross-modal imputation, separate encoders + alignment, graceful degradation.
+### Q3. What is multimodal alignment? / 什么是多模态对齐？
 
-## Deep
+**Answer (EN):** Learning a shared latent space where the same cell measured in different modalities maps to nearby points, enabling cross-modal retrieval and label transfer. Requires either paired data or assumptions (shared genes/anchors) for unpaired alignment.
 
-### Q8. How would you learn a transferable cell embedding across modalities without paired data?
-**Hints:** adversarial alignment, cycle-consistency, shared gene anchors, optimal transport, contrastive with positive mining pitfalls.
+**答案（中文）：** 学习共享潜空间，使同一细胞在不同模态下映射到相近位置，支持跨模态检索与标签迁移。配对数据可直接监督；非配对需要共享基因/锚点等假设。
 
-### Q9. What are the evaluation challenges for multimodal integration?
-**Hints:** no ground-truth matching, label transfer accuracy, cross-modal retrieval, biological conservation vs batch removal.
+---
 
-### Q10. How would spatial context change the predicted perturbation response?
-**Hints:** niche effects, cell–cell communication, microenvironment, spatially varying response, need for spatially resolved screens.
+## Core / 核心
+
+### ★ Q4. Fuse imaging and transcriptomics. / 融合成像与转录组。
+
+**Answer (EN):** Options: joint embedding (contrastive alignment), feature concatenation with modality-specific encoders, or late fusion for downstream tasks. For same-cell data, supervised alignment is possible; otherwise rely on spatial matching or shared markers. Handle missing modalities with modality dropout.
+
+**答案（中文）：** 方案：联合嵌入（对比对齐）、模态专用编码器加特征拼接、或下游任务晚融合。同一细胞数据可监督对齐；否则依赖空间匹配或共享标记。用模态 dropout 处理缺失模态。
+
+### ★ Q5. Deconvolve spatial spots. / 空间 spot 反卷积。
+
+**Answer (EN):** Use a single-cell reference and regression-based methods (cell2location, RCTD) to estimate cell-type proportions per spot, often with spatial smoothness priors. Quality depends on reference completeness; matched tissue/condition references are best.
+
+**答案（中文）：** 用单细胞参考与回归方法（cell2location、RCTD）估计每个 spot 的细胞类型比例，常加空间平滑先验。效果依赖参考的完整性；匹配组织/条件的参考最佳。
+
+### Q6. Graph structure for spatial data. / 空间数据的图结构。
+
+**Answer (EN):** Build spatial kNN graphs (physical neighbors), expression-similarity graphs, or multi-scale/multi-view graphs; use GNNs for message passing. Watch for oversmoothing and for mixing biological signal with spatial autocorrelation.
+
+**答案（中文）：** 构建空间 kNN 图（物理邻接）、表达相似图，或多尺度/多视图图；用 GNN 做消息传递。注意过平滑，以及把生物信号与空间自相关混淆。
+
+### Q7. Missing modalities at inference. / 推理时缺失模态。
+
+**Answer (EN):** Train with modality dropout, use cross-modal imputation, maintain separate encoders plus an alignment loss, and degrade gracefully to available modalities. Report performance per modality combination.
+
+**答案（中文）：** 训练时做模态 dropout，用跨模态插补，保持独立编码器加对齐损失，并在可用模态上优雅降级。按模态组合分别报告性能。
+
+---
+
+## Deep / 深入
+
+### Q8. Learn a transferable embedding without paired data. / 无配对数据学习可迁移嵌入。
+
+**Answer (EN):** Adversarial alignment, cycle-consistency, shared gene anchors, or optimal transport across modalities. Positive mining is the crux: false positives from batch or cell-type imbalance can teach the wrong alignment. Evaluate with cross-modal retrieval and label transfer.
+
+**答案（中文）：** 对抗对齐、循环一致性、共享基因锚点，或跨模态最优传输。正样本挖掘是关键：批次或细胞类型不平衡导致的假正例会教出错误对齐。用跨模态检索与标签迁移评估。
+
+### Q9. Evaluation challenges for multimodal integration. / 多模态整合的评估挑战。
+
+**Answer (EN):** No ground-truth cell matching, so evaluate via label transfer accuracy, cross-modal retrieval, and biological conservation vs batch removal. Report both integration and biology metrics; over-correction looks "clean" but destroys signal.
+
+**答案（中文）：** 缺乏真实细胞配对，故用标签迁移准确率、跨模态检索、生物保守性 vs 批次去除来评估。同时报告整合与生物学指标；过度校正看似"干净"却破坏信号。
+
+### Q10. How does spatial context change predicted perturbation response? / 空间上下文如何改变扰动响应预测？
+
+**Answer (EN):** Niche and cell–cell communication modulate responses, so the same perturbation can yield different outcomes by location. Models need spatially resolved screens, neighborhood features, and communication terms; current bulk/dissociated models ignore this.
+
+**答案（中文）：** 微环境与细胞间通讯会调节响应，同一扰动在不同位置可能结果不同。模型需要空间分辨的筛选、邻域特征与通讯项；当前的 bulk/解离模型忽略了这一点。
+
+---
+
+## Quick recall / 速记卡
+
+| 概念 | 一句话 |
+| --- | --- |
+| Visium vs MERFISH | spot 多细胞 vs 单细胞分辨率 |
+| 反卷积 | 参考 + 回归估计 spot 比例 |
+| 对齐 | 共享潜空间，跨模态检索 |
+| 缺失模态 | dropout + 优雅降级 |
+| 空间上下文 | 微环境改变响应 |

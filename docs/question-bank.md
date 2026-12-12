@@ -6,26 +6,36 @@ has_children: true
 permalink: /docs/question-bank
 ---
 
-# Question Bank
+# Question Bank / 题库
 
-Categorized interview questions for AIVC roles. Each topic page contains questions grouped by difficulty, with concise **answer hints** (not full essays) to guide your own preparation.
+Categorized interview questions for AIVC roles. Every question has a **full answer in English and 中文**, with answer hints distilled into a quick-recall card at the end of each page.
+{: .fs-5 .fw-300 }
 
-## Topics
+## Topics / 主题
 
-| Topic | Focus |
-| --- | --- |
-| [ML Fundamentals](ml-fundamentals.html) | transformers, diffusion, self-supervision, evaluation |
-| [Single-cell & Omics](single-cell-omics.html) | scRNA-seq pipelines, normalization, batch effects |
-| [Perturbation Modeling](perturbation-modeling.html) | Perturb-seq, causal inference, counterfactuals |
-| [Multimodal & Spatial](multimodal-spatial.html) | imaging + omics fusion, spatial transcriptomics |
-| [Foundation Models for Biology](foundation-models.html) | pretraining, tokenization, scaling, benchmarks |
-| [Systems & Engineering](systems-engineering.html) | pipelines, distributed training, serving |
-| [Research & Behavioral](research-behavioral.html) | paper critique, experimental design, communication |
+| Topic | 主题 | Questions | Focus |
+| --- | --- | --- | --- |
+| [ML Fundamentals](ml-fundamentals.html) | 机器学习基础 | 14 | attention, diffusion, SSL, evaluation |
+| [Single-cell & Omics](single-cell-omics.html) | 单细胞与组学 | 14 | scRNA-seq, normalization, batch effects |
+| [Perturbation Modeling](perturbation-modeling.html) | 扰动建模 | 12 | Perturb-seq, causal inference, counterfactuals |
+| [Multimodal & Spatial](multimodal-spatial.html) | 多模态与空间 | 10 | imaging + omics, spatial transcriptomics |
+| [Foundation Models for Biology](foundation-models.html) | 生物基础模型 | 12 | pretraining, tokenization, scaling |
+| [Systems & Engineering](systems-engineering.html) | 系统与工程 | 10 | pipelines, distributed training, serving |
+| [Research & Behavioral](research-behavioral.html) | 研究与行为面试 | 12 | paper critique, design, communication |
 
-## How questions are graded
+**Total: 84 questions** · 共 84 题，中英双语答案。
 
-- **Warm-up** — definitions and intuition.
-- **Core** — method design and trade-offs.
-- **Deep** — failure modes, scaling, and open problems.
+## Difficulty levels / 难度
 
-> Tip: interviewers care more about *how you reason about trade-offs* than reciting a paper's numbers.
+- **Warm-up / 热身** — 定义与直觉。
+- **Core / 核心** — 方法设计与权衡。
+- **Deep / 深入** — 失效模式、扩展与开放问题。
+
+## How to recite / 如何背诵
+
+1. 先读问题，**自己作答**（可计时 1–2 分钟）。
+2. 对照**英文答案**检查逻辑完整性。
+3. 再用**中文答案**复述一遍，确认理解而非翻译。
+4. 最后看每页末尾的**速记卡**，把要点压成一句话。
+
+> 面试官更看重你如何**权衡取舍**，而非复述论文数字。

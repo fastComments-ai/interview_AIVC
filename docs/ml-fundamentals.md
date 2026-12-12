@@ -5,42 +5,118 @@ parent: Question Bank
 nav_order: 1
 ---
 
-# ML Fundamentals
+# ML Fundamentals / 机器学习基础
 
-Core machine-learning questions that recur across AIVC and AI-for-Science interviews.
+Core machine-learning questions that recur across AIVC and AI-for-Science interviews. Each question has a full answer in **English** and **中文** for recitation.
+{: .fs-5 .fw-300 }
 
-## Warm-up
+> 速记建议：先看问题自答，再对照中英文答案。打 ★ 的为高频题。
 
-### Q1. Explain the attention mechanism.
-**Hints:** query/key/value projections, scaled dot-product attention, softmax over keys, why scaling by `1/sqrt(d)`, multi-head as parallel subspaces, complexity `O(n²)` in sequence length.
+---
 
-### Q2. Self-supervised vs supervised vs contrastive learning.
-**Hints:** label source, pretext tasks (masked modeling, next-token), positive/negative pairs, InfoNCE, why SSL suits unlabeled omics data.
+## Warm-up / 热身
 
-### Q3. What is the bias–variance trade-off?
-**Hints:** under/overfitting, model capacity, regularization, cross-validation, how it shows up in biology data (small n, high p).
+### ★ Q1. Explain the attention mechanism. / 解释注意力机制。
 
-## Core
+**Answer (EN):** Attention computes a weighted sum of values, where weights come from similarity between a query and each key. In scaled dot-product attention we compute `softmax(QKᵀ / √d) V`. The `√d` scaling keeps logits from growing with dimension, stabilizing gradients. Multi-head attention runs several attention operations in parallel in different subspaces, then concatenates, so the model can attend to multiple relationships at once. Cost is `O(n²)` in sequence length.
 
-### Q4. Compare masked language modeling and autoregressive modeling for biological sequences.
-**Hints:** bidirectional context vs causal; BERT-style vs GPT-style; masking ratio; suitability for genes vs proteins; generation vs representation.
+**答案（中文）：** 注意力是对 value 的加权求和，权重来自 query 与每个 key 的相似度。缩放点积注意力计算 `softmax(QKᵀ / √d) V`；除以 `√d` 防止点积随维度增大而过大，稳定梯度。多头注意力在多个子空间并行做注意力再拼接，使模型能同时关注多种关系。计算复杂度随序列长度呈 `O(n²)`。
 
-### Q5. How do diffusion models work, and why are they used for molecular/cellular generation?
-**Hints:** forward noising, reverse denoising, score matching, sampling steps, controllability/conditioning, comparison with VAEs/GANs.
+### ★ Q2. Bias–variance trade-off. / 偏差–方差权衡。
 
-### Q6. Design an evaluation protocol when labels are scarce.
-**Hints:** held-out splits by donor/batch (not random), downstream linear probe, few-shot, leakage from batch effects, metrics beyond accuracy (AUPRC, calibration).
+**Answer (EN):** Bias is error from overly simple assumptions; variance is error from sensitivity to training data. High bias → underfitting; high variance → overfitting. Increasing capacity lowers bias but raises variance. We manage it with regularization, more data, cross-validation, and ensembling. In biology data (small n, large p) variance dominates, so regularization and held-out validation matter.
 
-### Q7. How would you detect and handle distribution shift?
-**Hints:** covariate/label shift, domain adaptation, importance weighting, OOD detection, batch-held-out validation, monitoring drift in deployment.
+**答案（中文）：** 偏差来自模型假设过简，方差来自对训练数据过于敏感。高偏差导致欠拟合，高方差导致过拟合。增大容量会降偏差但升方差。可用正则化、更多数据、交叉验证和集成来控制。生物数据通常样本少、维度高，方差占主导，因此正则化和留出验证尤其重要。
 
-## Deep
+### Q3. Supervised, unsupervised, self-supervised, contrastive. / 监督、无监督、自监督与对比学习。
 
-### Q8. What breaks when you scale a model on biological data?
-**Hints:** data heterogeneity, tokenization mismatch, compute vs data limits, long-tail gene expression, memorization of batch artifacts, benchmark saturation.
+**Answer (EN):** Supervised learning uses labels; unsupervised finds structure without labels (clustering, PCA); self-supervised creates a pretext task from the data itself (masked modeling, next-token prediction); contrastive learning is a self-supervised approach that pulls positive pairs together and pushes negatives apart using InfoNCE. Omics data is mostly unlabeled, so SSL and contrastive methods are attractive.
 
-### Q9. Why can a model with strong benchmark scores fail in practice?
-**Hints:** shortcut learning, batch confounding, non-causal features, overfitting to benchmark protocols, poor calibration, evaluation leakage.
+**答案（中文）：** 监督学习使用标签；无监督在无标签下发现结构（聚类、PCA）；自监督从数据本身构造预训练任务（掩码建模、下一词预测）；对比学习是自监督的一种，用 InfoNCE 拉近正样本对、推远负样本。组学数据大多无标签，因此自监督与对比方法更有吸引力。
 
-### Q10. How do you reason about causal vs correlational signals in high-dimensional omics?
-**Hints:** confounding, interventions (CRISPR), instrumental variables, graphical models, do-calculus, why prediction ≠ perturbation response.
+### Q4. What is regularization? / 什么是正则化？
+
+**Answer (EN):** Regularization adds a penalty or constraint to reduce overfitting: L1 (sparsity), L2 (weight decay), dropout, early stopping, data augmentation, and architectural constraints. In high-dimensional biology, L1/elastic-net are common for feature selection across genes.
+
+**答案（中文）：** 正则化通过惩罚项或约束减少过拟合：L1（稀疏）、L2（权重衰减）、dropout、早停、数据增强、结构约束。在高维生物数据中，L1/弹性网常用于基因特征选择。
+
+---
+
+## Core / 核心
+
+### ★ Q5. Compare masked language modeling and autoregressive modeling. / 比较掩码语言模型与自回归模型。
+
+**Answer (EN):** Masked modeling (BERT-style) predicts masked tokens using bidirectional context and yields strong representations but is not a natural generator. Autoregressive modeling (GPT-style) predicts the next token from left context, supports generation and likelihoods, but only uses one direction. For gene/cell data, work uses both: masked gene modeling for embeddings, autoregressive for generation; masking ratio and tokenization strongly affect results.
+
+**答案（中文）：** 掩码建模（BERT 式）用双向上下文预测被掩码的 token，表征强但不擅长生成；自回归（GPT 式）用左侧上下文预测下一个 token，可生成并可算似然，但只利用单向信息。基因/细胞数据两者都有使用：掩码基因建模做表征，自回归做生成；掩码比例与分词方式对效果影响很大。
+
+### ★ Q6. How do diffusion models work? / 扩散模型如何工作？
+
+**Answer (EN):** A forward process gradually adds noise to data; a reverse process learns to denoise step by step, trained via score matching or a noise-prediction objective. Sampling starts from noise and iterates the learned reverse steps. They are popular for molecules/cells because they model complex distributions, support conditioning (e.g., desired properties), and offer stable training versus GANs, at the cost of slow sampling.
+
+**答案（中文）：** 前向过程逐步给数据加噪；反向过程学习逐步去噪，通过分数匹配或噪声预测目标训练。采样从噪声出发迭代反向步骤。它在分子/细胞生成中流行，因为能建模复杂分布、支持条件生成（如目标性质），且比 GAN 训练更稳定，代价是采样慢。
+
+### Q7. Evaluation when labels are scarce. / 标签稀缺时如何评估。
+
+**Answer (EN):** Use held-out splits by donor/batch rather than random splits to avoid leakage; evaluate with a linear probe or few-shot fine-tuning; report AUPRC, calibration, and effect sizes, not just accuracy. For imbalanced biology tasks, accuracy misleads. Always compare against strong simple baselines.
+
+**答案（中文）：** 按供体/批次留出划分而非随机划分以免泄漏；用线性探针或少样本微调评估；报告 AUPRC、校准和效应量，而非只看准确率。生物任务类别不平衡，准确率会误导。务必与强而简单的基线比较。
+
+### Q8. Detect and handle distribution shift. / 检测与处理分布偏移。
+
+**Answer (EN):** Identify covariate or label shift; use domain adaptation, importance weighting, and OOD detection; validate on held-out batches/assays; and monitor drift in deployment with statistical tests on inputs and predictions. For biological models, assay, donor, and protocol shifts are the main risks.
+
+**答案（中文）：** 区分协变量偏移与标签偏移；使用域适应、重要性加权、OOD 检测；在留出批次/检测平台上验证；部署时用输入与预测的统计检验监控漂移。生物模型的主要风险来自检测平台、供体和实验流程的变化。
+
+### Q9. Class imbalance strategies. / 类别不平衡策略。
+
+**Answer (EN):** Use resampling, class weights, focal loss, threshold tuning, and metrics robust to imbalance (AUPRC, F1, MCC). For rare cell types, stratified splits and per-class reporting are essential; avoid optimizing raw accuracy.
+
+**答案（中文）：** 采用重采样、类别权重、focal loss、阈值调优，以及抗不平衡的指标（AUPRC、F1、MCC）。对稀有细胞类型，分层划分与按类报告至关重要；不要只优化原始准确率。
+
+### Q10. What is calibration and why does it matter? / 什么是校准，为什么重要？
+
+**Answer (EN):** Calibration means predicted probabilities match observed frequencies (e.g., among 80%-confidence predictions, ~80% are correct). It matters for decision-making and uncertainty in biology. Fix with temperature scaling or isotonic regression; measure with reliability diagrams, ECE, and Brier score.
+
+**答案（中文）：** 校准指预测概率与真实频率一致（如置信度 80% 的预测中约 80% 正确）。它对生物决策与不确定性至关重要。可用温度缩放或等渗回归修正；用可靠性图、ECE 和 Brier 分数衡量。
+
+---
+
+## Deep / 深入
+
+### ★ Q11. What breaks when you scale on biological data? / 生物数据上规模扩展会遇到什么？
+
+**Answer (EN):** Data heterogeneity, tokenization mismatch, limited high-quality labels, long-tail expression, and batch artifacts get amplified. Compute may not be the bottleneck — data quality and diversity are. Benchmarks can saturate or be gamed by leakage, so scaling gains may not transfer to real perturbation prediction.
+
+**答案（中文）：** 数据异质性、分词不匹配、高质量标签有限、表达长尾以及批次伪影都会被放大。算力未必是瓶颈，数据质量与多样性才是。基准可能饱和或被泄漏"刷分"，规模收益未必迁移到真实扰动预测。
+
+### Q12. Why can strong benchmark scores fail in practice? / 为什么基准高分在实战中会失效？
+
+**Answer (EN):** Shortcut learning, batch confounding, non-causal features, benchmark protocol overfitting, poor calibration, and evaluation leakage. A model may learn the dataset's artifacts rather than biology. Robustness checks include held-out batches, novel cell types, and external datasets.
+
+**答案（中文）：** 捷径学习、批次混杂、非因果特征、过拟合基准协议、校准差以及评估泄漏。模型可能学到数据集伪影而非生物学。稳健性检验包括留出批次、新细胞类型和外部数据集。
+
+### Q13. Causal vs correlational signals. / 因果与相关信号。
+
+**Answer (EN):** Correlation reflects co-variation; causation requires intervention or identification assumptions. CRISPR knockouts act as do-operations, enabling causal claims under assumptions (no off-target, proper controls). Tools: graphical models, do-calculus, instrumental variables, difference-in-differences. Prediction of perturbation response is a causal task, not merely regression.
+
+**答案（中文）：** 相关只是共变；因果需要干预或可识别性假设。CRISPR 敲除相当于 do 操作，在无脱靶、对照充分等假设下支持因果结论。工具包括图模型、do 演算、工具变量、双重差分。扰动响应预测本质是因果任务，而不只是回归。
+
+### ★ Q14. Cross-validation pitfalls in omics. / 组学中的交叉验证陷阱。
+
+**Answer (EN):** Random splits leak information across cells from the same donor/batch, inflating performance. Use group-aware CV (leave-one-donor-out, leave-one-batch-out), avoid preprocessing leakage (fit normalization/scaling only on training folds), and keep test sets untouched until final evaluation.
+
+**答案（中文）：** 随机划分会让同一供体/批次的细胞信息泄漏，虚高表现。应使用分组交叉验证（留一供体、留一批次），避免预处理泄漏（归一化/标准化只在训练折上拟合），并保持测试集到最终评估前不动。
+
+---
+
+## Quick recall / 速记卡
+
+| 概念 | 一句话 |
+| --- | --- |
+| Attention | `softmax(QKᵀ/√d)V`，多头并行 |
+| Bias–variance | 简单→高偏差，复杂→高方差 |
+| Diffusion | 加噪→学去噪→从噪声采样 |
+| SSL | 自造任务，无需标签 |
+| Calibration | 概率=频率 |
+| Leakage | 同供体/批次不能跨划分 |

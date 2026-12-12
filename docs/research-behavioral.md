@@ -5,42 +5,103 @@ parent: Question Bank
 nav_order: 7
 ---
 
-# Research & Behavioral
+# Research & Behavioral / 研究与行为面试
 
 How you think, critique, and communicate — often the deciding factor in senior loops.
+{: .fs-5 .fw-300 }
 
-## Research
+---
 
-### Q1. Present a paper relevant to AIVC and critique it.
-**Hints:** problem, method, claims, evidence, baselines, ablations, leakage, reproducibility, what you'd do differently.
+## Research / 研究
 
-### Q2. Design an experiment to test a hypothesis about cell-state response.
-**Hints:** controls, replication, power, confounders, pre-registration, effect-size metric, falsifiability.
+### ★ Q1. Present and critique an AIVC-relevant paper. / 介绍并批判一篇 AIVC 相关论文。
 
-### Q3. How do you decide between a simple baseline and a complex model?
-**Hints:** baseline first, ablation, cost/benefit, generalization, interpretability, maintenance, scientific insight.
+**Answer (EN):** Structure your answer as: problem → method → claims → evidence. Then critique: are baselines strong and tuned? Are ablations sufficient? Is there leakage (same dataset/perturbation across splits)? Is it reproducible? What would falsify the claim, and what would you do differently?
 
-### Q4. Tell us about a research result that surprised you.
-**Hints:** specific paper, why surprising, what it changed in your thinking, how you verified it.
+**答案（中文）：** 按"问题 → 方法 → 主张 → 证据"组织。再批判：基线是否强且调优？消融是否充分？是否存在泄漏（同一数据集/扰动跨划分）？是否可复现？什么能证伪该主张？你会如何改进？
 
-## Behavioral
+### ★ Q2. Design an experiment to test a cell-response hypothesis. / 设计实验检验细胞响应假设。
 
-### Q5. Describe a project where data quality limited your results.
-**Hints:** STAR format, diagnosis, mitigation, trade-offs, what you learned, impact.
+**Answer (EN):** State hypothesis and falsification criteria; define controls (negative/positive, matched), replication (donors, batches), power, and confounders; choose effect-size metrics; pre-register; then analyze with appropriate statistics. For causal claims, use interventions and randomization.
 
-### Q6. How do you handle ambiguity in a research goal?
-**Hints:** clarify success criteria, prototype, consult domain experts, define milestones, iterate with feedback.
+**答案（中文）：** 明确假设与证伪标准；定义对照（阴性/阳性、匹配）、重复（供体、批次）、统计功效与混杂因素；选择效应量指标；预先注册；再用合适统计方法分析。因果主张需干预与随机化。
 
-### Q7. Tell us about a disagreement with a collaborator.
-**Hints:** listen, separate person from idea, evidence-based resolution, escalation when needed, outcome.
+### Q3. Simple baseline vs complex model. / 简单基线 vs 复杂模型。
 
-### Q8. How do you keep up with the field?
-**Hints:** specific venues/preprints, reading strategy, reproduction, community, filtering hype.
+**Answer (EN):** Start with a strong simple baseline; add complexity only if it gives a robust, validated gain. Compare cost, interpretability, maintenance, and scientific insight. In biology, a linear model often explains most variance — a deep model must justify the rest.
 
-## Communication
+**答案（中文）：** 先做强而简单的基线；只有带来稳健且经证实的提升才增加复杂度。比较成本、可解释性、维护与科学洞见。生物中线性模型常解释大部分方差——深度模型必须证明剩余部分。
 
-### Q9. Explain AIVC to a non-expert.
-**Hints:** analogy (digital twin / simulator), problem, why it matters, limits, avoid jargon.
+### Q4. A surprising research result. / 一个令人惊讶的研究结果。
 
-### Q10. How would you present a negative result?
-**Hints:** honest framing, what was ruled out, methodological rigor, next steps, value to the team.
+**Answer (EN):** Pick a concrete paper; state what was expected, what was found, why it surprised you, and how you verified it (reproduction, sanity checks). Show you update beliefs on evidence rather than authority.
+
+**答案（中文）：** 选一篇具体论文；说明预期、实际发现、为何惊讶，以及你如何验证（复现、合理性检查）。体现你依据证据而非权威更新认知。
+
+---
+
+## Behavioral / 行为
+
+### ★ Q5. A project limited by data quality. / 一个受数据质量限制的项目。
+
+**Answer (EN):** Use STAR (Situation, Task, Action, Result). Describe diagnosis (how you detected the issue), mitigation (cleaning, controls, better splits), trade-offs, and impact/learning. Emphasize rigor over heroics.
+
+**答案（中文）：** 用 STAR（情境、任务、行动、结果）。描述诊断（如何发现问题）、缓解（清洗、对照、更好划分）、权衡与影响/收获。强调严谨而非蛮干。
+
+### Q6. Handle ambiguity in a research goal. / 处理研究目标的模糊性。
+
+**Answer (EN):** Clarify success criteria with stakeholders, prototype quickly, consult domain experts, define milestones, and iterate with feedback. Make assumptions explicit and revisit them.
+
+**答案（中文）：** 与相关方澄清成功标准，快速原型，咨询领域专家，定义里程碑，并迭代反馈。显式记录假设并定期复核。
+
+### Q7. Disagreement with a collaborator. / 与同事的分歧。
+
+**Answer (EN):** Listen first, separate person from idea, resolve with evidence/experiments, escalate only when needed, and preserve the relationship. Describe the outcome, not just the conflict.
+
+**答案（中文）：** 先倾听，区分人与观点，用证据/实验解决，必要时才升级，并维护关系。描述结果，而非只讲冲突。
+
+### Q8. Keeping up with the field. / 如何跟进领域进展。
+
+**Answer (EN):** Follow key venues/preprints (NeurIPS, ICML, ICLR, Nature Methods, Cell Systems, bioRxiv), read strategically, reproduce key results, engage the community, and filter hype from evidence.
+
+**答案（中文）：** 关注主要会议/预印本（NeurIPS、ICML、ICLR、Nature Methods、Cell Systems、bioRxiv），有策略地阅读，复现关键结果，参与社区，并从证据中过滤炒作。
+
+---
+
+## Communication / 沟通
+
+### ★ Q9. Explain AIVC to a non-expert. / 向非专家解释 AIVC。
+
+**Answer (EN):** Use an analogy: a "digital twin" or "flight simulator" for the cell. Explain the problem (predicting how cells respond), why it matters (drug discovery, disease), and the limits (uncertainty, incomplete data). Avoid jargon.
+
+**答案（中文）：** 用类比：细胞的"数字孪生"或"飞行模拟器"。解释问题（预测细胞如何响应）、为何重要（药物研发、疾病）以及局限（不确定性、数据不完整）。避免术语。
+
+### Q10. Present a negative result. / 汇报阴性结果。
+
+**Answer (EN):** Be honest and specific: what was tested, what was ruled out, whether the design was sound, and next steps. Frame negative results as knowledge gained; suggest the best follow-up experiment.
+
+**答案（中文）：** 诚实且具体：测试了什么、排除了什么、设计是否可靠、下一步。把阴性结果表述为获得的知识；建议最佳后续实验。
+
+### Q11. Prioritize when everything is urgent. / 当所有事都紧急时如何排序。
+
+**Answer (EN):** Tie tasks to goals/impact, estimate effort and uncertainty, identify dependencies, and communicate trade-offs. Use a simple framework (impact vs effort) and revisit priorities as evidence changes.
+
+**答案（中文）：** 把任务与目标/影响挂钩，估计工作量与不确定性，识别依赖，并沟通权衡。用简单框架（影响 vs 投入）并随证据变化重排优先级。
+
+### Q12. Mentor a junior colleague. / 指导初级同事。
+
+**Answer (EN):** Set clear goals, provide context and guardrails, let them own decisions, give specific feedback, and create psychological safety. Success is their growth and independence, not your control.
+
+**答案（中文）：** 设定清晰目标，提供背景与护栏，让其自主决策，给予具体反馈，并营造心理安全。成功在于他们的成长与独立，而非你的控制。
+
+---
+
+## Quick recall / 速记卡
+
+| 场景 | 框架 |
+| --- | --- |
+| 项目经历 | STAR |
+| 论文批判 | 问题→方法→证据→消融 |
+| 实验设计 | 对照 + 重复 + 功效 |
+| 解释概念 | 类比 + 意义 + 局限 |
+| 阴性结果 | 诚实 + 收获 + 下一步 |

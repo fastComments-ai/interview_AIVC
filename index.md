@@ -29,12 +29,14 @@ It sits at the intersection of:
 | **Systems biology** | gene regulatory networks, pathway modeling, cell-state dynamics |
 | **AI for Science** | foundation models for biology, virtual cell / digital twin simulation |
 
-## How to use this site
+## How to use this site / 使用指南
 
-- **Question Bank** — categorized interview questions with answer hints, ordered from fundamentals to research depth.
-- **Experiences** — anonymized, recalled interview loops and 机经.
-- **Resources** — key papers, datasets, and benchmarks.
-- **Contributing** — how to add or correct content.
+- **Question Bank / 题库** — **84 questions** across 7 topics, each with a full answer in **English + 中文** and a quick-recall card.
+- **Resources / 资源** — 40+ papers, datasets, benchmarks, and tools with links.
+- **Experiences / 机经** — anonymized, recalled interview loops.
+- **Contributing / 贡献** — how to add or correct content.
+
+> 题库每题含中英双语完整答案，适合背诵；先自答，再看答案，最后用速记卡收束要点。
 
 ## Repository layout
 
