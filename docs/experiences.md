@@ -4,7 +4,7 @@ title: Experiences
 nav_order: 6
 ---
 
-# Experiences / 面试机经
+# Experiences / 面试面经
 
 Anonymized, recalled interview loops for AIVC-related roles. Use these to understand **format, depth, and pacing**, not to memorize answers.
 {: .fs-5 .fw-300 }
@@ -52,7 +52,7 @@ A typical AIVC interview loop (varies by team):
 
 ---
 
-## Share your experience / 分享你的机经
+## Share your experience / 分享你的面经
 
 提交 PR 到 `experiences/` 目录，使用以下模板（务必匿名）：
 

@@ -5,10 +5,10 @@ nav_order: 1
 permalink: /
 ---
 
-# AIVC 面试机经 · AI Virtual Cell Interview Notes
+# AIVC 面试面经 · AI Virtual Cell Interview Notes
 {: .fs-9 }
 
-A community knowledge base for **Artificial Intelligence Virtual Cell (AIVC)** interviews — question banks, recalled experiences (机经), and study notes.
+A community knowledge base for **Artificial Intelligence Virtual Cell (AIVC)** interviews — question banks, recalled experiences (面经), and study notes.
 {: .fs-6 .fw-300 }
 
 [Get started](#what-is-aivc){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -38,7 +38,7 @@ It sits at the intersection of:
 - **Glossary / 术语表** — 60+ bilingual terms with one-line definitions.
 - **Mock Interviews / 模拟面试** — timed sets (20/45/60/90 min) with a self-grading rubric.
 - **Resources / 资源** — 80+ papers, datasets, benchmarks, and tools with links.
-- **Experiences / 机经** — anonymized, recalled interview loops.
+- **Experiences / 面经** — anonymized, recalled interview loops.
 - **Contributing / 贡献** — how to add or correct content.
 
 > 题库每题含中英双语完整答案，适合背诵；先自答，再看答案，最后用速记卡收束要点。

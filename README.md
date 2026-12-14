@@ -1,6 +1,6 @@
-# AIVC 面试机经 · AI Virtual Cell Interview Notes
+# AIVC 面试面经 · AI Virtual Cell Interview Notes
 
-> A community collection of **interview questions, recalled experiences (机经), and study notes** for roles building **AI Virtual Cell (AIVC)** models.
+> A community collection of **interview questions, recalled experiences (面经), and study notes** for roles building **AI Virtual Cell (AIVC)** models.
 
 ---
 
@@ -37,7 +37,7 @@ This repo gathers the kinds of questions asked in interviews for these roles, so
 interview_AIVC/
 ├── README.md            # this page
 ├── questions/           # categorized interview question banks
-├── experiences/         # recalled interview experiences (机经)
+├── experiences/         # recalled interview experiences (面经)
 ├── notes/               # study notes & concept explainers
 └── resources/           # papers, datasets, benchmarks, links
 ```
